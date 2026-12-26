@@ -1,0 +1,49 @@
+[package]
+name = "create_name"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+duckdb = { version = "1.20000.0", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+regex = "1"
+csv = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[[bin]]
+name = "etl"
+path = "src/bin/etl.rs"
+
+[[bin]]
+name = "fiscal-import"
+path = "src/bin/fiscal_import.rs"
+
+[[bin]]
+name = "national-import"
+path = "src/bin/national_import.rs"
+
+[[bin]]
+name = "buyer-map"
+path = "src/bin/buyer_map.rs"
+
+[[bin]]
+name = "sync"
+path = "src/bin/sync.rs"
+
+[[bin]]
+name = "uifw-import"
+path = "src/bin/uifw_import.rs"
+
+[[bin]]
+name = "debt-import"
+path = "src/bin/debt_import.rs"
+
+# Compile this crate's own code optimized even in dev builds. The bundled
+# DuckDB C++ is the slow dependency and is reused from the existing dev
+# artifacts; the full release profile remains the eventual target.
+[profile.dev.package.create_name]
+opt-level = 2
